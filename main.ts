@@ -7,6 +7,9 @@ import { join } from 'node:path';
 const line =
   "My alarm quit, my keys hid in yesterday's jeans, and the bus left early out of spite — Monday runs a protection racket and I'm late paying.";
 
+for (const needed of ['alarm', 'keys', 'bus', 'Monday']) {
+  if (!line.includes(needed)) throw new Error(`the excuse is missing ${needed}`);
+}
 if (line.includes('\n')) throw new Error('one line only');
 if (line.length > 160) throw new Error(`line runs ${line.length} characters; the gate allows 160`);
 
